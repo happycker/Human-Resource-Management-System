@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    # MySQL 数据库连接配置
+    url: jdbc:mysql://123.6.146.2:33306/ZYK?useUnicode=true&characterEncoding=utf8&autoReconnect=true&useSSL=false&allowMultiQueries=true&serverTimezone=Asia/Shanghai&zeroDateTimeBehavior=convertToNull
+    username: ZYK
+    password: Zyk123456
+    driverClassName: com.mysql.cj.jdbc.Driver
+    # 连接池配置
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true  # 显示 SQL 语句（开发环境）
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true  # 格式化 SQL
+app:
+  app-id: ${appId:1}
+  ws-url: wss://bisai-api.tulan.wang/ws/event
+  white-list:
+    - /admin/rbac-user/login
+    - /
+    - /**/*.css
+    - /**/*.js
+    - /**/*.ico
+    - /api/auth/login
+    - /api/auth/register
+    - /api/auth/check-username
+mybatis:
+  print: true
