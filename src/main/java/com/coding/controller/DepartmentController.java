@@ -1,7 +1,9 @@
 package com.coding.controller;
 
 import com.coding.entity.Department;
+import com.coding.entity.Employee;
 import com.coding.utils.R;
+import com.coding.vo.DepartmentTreeVO;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -113,5 +115,23 @@ public class DepartmentController {
             @RequestParam String departmentCode,
             @RequestParam(required = false) Long excludeId) {
         return departmentService.checkDepartmentCode(departmentCode, excludeId);
+    }
+
+    @ApiOperation("获取部门树形结构")
+    @GetMapping("tree")
+    public R<List<DepartmentTreeVO>> getTree() {
+        return departmentService.getTree();
+    }
+
+    @ApiOperation("获取部门员工列表")
+    @GetMapping("employees")
+    public R<List<Employee>> getEmployees(@RequestParam Long departmentId) {
+        return departmentService.getEmployees(departmentId);
+    }
+
+    @ApiOperation("获取部门人员统计")
+    @GetMapping("employee-count")
+    public R<Integer> getEmployeeCount(@RequestParam Long departmentId) {
+        return departmentService.getEmployeeCount(departmentId);
     }
 }

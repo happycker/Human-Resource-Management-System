@@ -1,9 +1,11 @@
 package com.coding.service;
 
 import com.coding.entity.Department;
+import com.coding.entity.Employee;
 import com.coding.utils.R;
 import com.coding.utils.PageResult;
 import com.coding.utils.RequestPage;
+import com.coding.vo.DepartmentTreeVO;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
@@ -58,4 +60,24 @@ public interface IDepartmentService {
      * 检查部门编码是否已存在
      */
     R<Boolean> checkDepartmentCode(String departmentCode, Long excludeId);
+
+    /**
+     * 获取部门树形结构
+     * @return 部门树形结构列表
+     */
+    R<List<DepartmentTreeVO>> getTree();
+
+    /**
+     * 获取部门员工列表
+     * @param departmentId 部门ID
+     * @return 员工列表
+     */
+    R<List<Employee>> getEmployees(Long departmentId);
+
+    /**
+     * 获取部门人员统计（包括子部门）
+     * @param departmentId 部门ID
+     * @return 人员总数
+     */
+    R<Integer> getEmployeeCount(Long departmentId);
 }

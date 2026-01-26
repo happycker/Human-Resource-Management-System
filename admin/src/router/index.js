@@ -115,6 +115,136 @@ export const asyncRoutes = [
         }
       }
     ]
+  },
+  {
+    path: '/department',
+    component: Layout,
+    meta: {
+      title: '部门管理',
+      icon: 'tree'
+    },
+    children: [
+      {
+        path: 'index',
+        name: 'Department',
+        component: () => import('@/views/department/index.vue'),
+        meta: {
+          title: '部门架构',
+          icon: 'tree'
+        }
+      }
+    ]
+  },
+  {
+    path: '/attendance',
+    component: Layout,
+    meta: {
+      title: '考勤管理',
+      icon: 'clock'
+    },
+    children: [
+      {
+        path: 'check',
+        name: 'AttendanceCheck',
+        component: () => import('@/views/attendance/check.vue'),
+        meta: {
+          title: '考勤打卡',
+          icon: 'clock'
+        }
+      },
+      {
+        path: 'index',
+        name: 'Attendance',
+        component: () => import('@/views/attendance/index.vue'),
+        meta: {
+          title: '考勤记录',
+          icon: 'list'
+        }
+      },
+      {
+        path: 'statistics',
+        name: 'AttendanceStatistics',
+        component: () => import('@/views/attendance/statistics.vue'),
+        meta: {
+          title: '考勤统计',
+          icon: 'data-analysis'
+        }
+      }
+    ]
+  },
+  {
+    path: '/salary',
+    component: Layout,
+    meta: {
+      title: '薪资管理',
+      icon: 'money'
+    },
+    children: [
+      {
+        path: 'index',
+        name: 'Salary',
+        component: () => import('@/views/salary/index.vue'),
+        meta: {
+          title: '薪资发放记录',
+          icon: 'money'
+        }
+      },
+      {
+        path: 'statistics',
+        name: 'SalaryStatistics',
+        component: () => import('@/views/salary/statistics.vue'),
+        meta: {
+          title: '薪资统计',
+          icon: 'data-analysis'
+        }
+      }
+    ]
+  },
+  {
+    path: '/leave',
+    component: Layout,
+    meta: {
+      title: '请假管理',
+      icon: 'calendar'
+    },
+    children: [
+      {
+        path: 'index',
+        name: 'Leave',
+        component: () => import('@/views/leave/index.vue'),
+        meta: {
+          title: '请假申请',
+          icon: 'calendar'
+        }
+      },
+      {
+        path: 'approval',
+        name: 'LeaveApproval',
+        component: () => import('@/views/leave/approval.vue'),
+        meta: {
+          title: '待审批',
+          icon: 'check'
+        }
+      },
+      {
+        path: 'flow',
+        name: 'LeaveFlow',
+        component: () => import('@/views/leave/flow.vue'),
+        meta: {
+          title: '审批流程配置',
+          icon: 'setting'
+        }
+      },
+      {
+        path: 'balance',
+        name: 'LeaveBalance',
+        component: () => import('@/views/leave/balance.vue'),
+        meta: {
+          title: '假期余额',
+          icon: 'wallet'
+        }
+      }
+    ]
   }
 ]
 

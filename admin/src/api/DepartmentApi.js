@@ -67,5 +67,31 @@ export default {
     return Axios.get('/api/department/check-department-code', { 
       params: { departmentCode, excludeId } 
     })
+  },
+
+  /**
+   * 获取部门树形结构
+   * @returns {Promise}
+   */
+  getTree() {
+    return Axios.get('/api/department/tree')
+  },
+
+  /**
+   * 获取部门员工列表
+   * @param {Number} departmentId - 部门ID
+   * @returns {Promise}
+   */
+  getEmployees(departmentId) {
+    return Axios.get('/api/department/employees', { params: { departmentId } })
+  },
+
+  /**
+   * 获取部门人员统计
+   * @param {Number} departmentId - 部门ID
+   * @returns {Promise}
+   */
+  getEmployeeCount(departmentId) {
+    return Axios.get('/api/department/employee-count', { params: { departmentId } })
   }
 }
